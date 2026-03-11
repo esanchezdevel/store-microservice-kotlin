@@ -4,9 +4,29 @@
     <meta charset="UTF-8">
     <title>Car Store</title>
 </head>
+
 <body>
+
 <header>
     <h1>Car Store</h1>
 </header>
+
+<h2>Messages consumed:</h2>
+<div id="count">0</div>
+
+<script>
+
+    async function updateCount() {
+
+        const response = await fetch("/api/store/count")
+        const count = await response.json()
+
+        document.getElementById("count").innerText = count
+    }
+
+    setInterval(updateCount, 1000)
+
+</script>
+
 </body>
 </html>
