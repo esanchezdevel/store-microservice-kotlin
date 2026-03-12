@@ -18,7 +18,7 @@
 
     async function updateCount() {
 
-        const response = await fetch("/api/store/count")
+        const response = await fetch("/v1/api/store/count")
         const count = await response.json()
 
         document.getElementById("count").innerText = count
