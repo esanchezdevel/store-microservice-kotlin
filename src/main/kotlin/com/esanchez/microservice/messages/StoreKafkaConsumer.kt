@@ -1,15 +1,18 @@
 package com.esanchez.microservice.messages
 
 import com.esanchez.microservice.services.MessageCounterService
+import org.slf4j.LoggerFactory
 import org.springframework.kafka.annotation.KafkaListener
 import org.springframework.stereotype.Component
 
 @Component
 class StoreKafkaConsumer (private val messageCounterService: MessageCounterService) {
 
-    @KafkaListener(topics = ["cars-created"], groupId = "store-group")
+    private val logger = LoggerFactory.getLogger(javaClass)
+
+    @KafkaListener(topics = ["cars-created"], groupId = "\${spring.kafka.consumer.group-id}")
     fun consume(message: String) {
-        println("Received message: $message")
+        logger.info("Received message: {}", message)
 
         messageCounterService.increment()
     }

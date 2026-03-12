@@ -3,9 +3,8 @@ spring:
     name: store-microservice-kotlin
   kafka:
     bootstrap-servers: kafka:9092
-
     consumer:
-      group-id: store-group
+      group-id: cars-consumer-group
       auto-offset-reset: earliest
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
